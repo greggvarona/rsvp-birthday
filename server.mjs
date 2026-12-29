@@ -11,7 +11,7 @@ import rsvpsSummaryHandler from './api/rsvps/summary.mjs';
 import hostRsvpsHandler from './api/host/rsvps/index.mjs';
 import hostRsvpDeleteHandler from './api/host/rsvps/[id].mjs';
 import hostExportHandler from './api/host/export.mjs';
-import { isPostgresEnabled } from './lib/store.mjs';
+import { isTursoEnabled } from './lib/store.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -79,6 +79,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  const mode = isPostgresEnabled() ? 'Postgres (DATABASE_URL/POSTGRES_URL)' : 'Local JSON (data/rsvps.json)';
+  const mode = isTursoEnabled() ? 'Turso (TURSO_DATABASE_URL)' : 'Local JSON (data/rsvps.json)';
   console.log(`Birthday invitation server running at http://localhost:${PORT} [${mode}]`);
 });
