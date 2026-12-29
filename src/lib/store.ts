@@ -1,26 +1,64 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { fileURLToPath } from 'node:url';
-import { createClient } from '@libsql/client';
+import { createClient, type Client, type Row } from '@libsql/client';
+import type { PartyConfig } from './config';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const RSVPS_PATH = path.join(__dirname, '..', 'data', 'rsvps.json');
+export interface RsvpEntry {
+  id: string;
+  guestName: string;
+  attending: boolean;
+  adults: number;
+  kids: number;
+  contact: string;
+  dietary: string;
+  wish: string;
+  createdAt: string;
+}
 
-let dbClient = null;
-let schemaReady = null;
-let jsonWriteQueue = Promise.resolve();
+export interface RsvpInput {
+  guestName: string;
+  attending: boolean;
+  adults: number;
+  kids: number;
+  contact: string;
+  dietary: string;
+  wish: string;
+}
 
-function getTursoUrl() {
+export interface RsvpSummary {
+  maxGuests: number;
+  confirmedGuests: number;
+  confirmedAdults: number;
+  confirmedKids: number;
+  remainingSpots: number;
+  acceptedResponses: number;
+  declinedResponses: number;
+  totalResponses: number;
+}
+
+export interface WishItem {
+  id: string;
+  guestName: string;
+  wish: string;
+  createdAt: string;
+}
+
+const RSVPS_PATH = path.join(process.cwd(), 'data', 'rsvps.json');
+
+let dbClient: Client | null = null;
+let schemaReady: Promise<unknown> | null = null;
+let jsonWriteQueue: Promise<void> = Promise.resolve();
+
+function getTursoUrl(): string {
   return process.env.TURSO_DATABASE_URL || '';
 }
 
-export function isTursoEnabled() {
+export function isTursoEnabled(): boolean {
   return Boolean(getTursoUrl());
 }
 
-function getClient() {
+function getClient(): Client {
   if (!dbClient) {
     dbClient = createClient({
       url: getTursoUrl(),
@@ -30,7 +68,7 @@ function getClient() {
   return dbClient;
 }
 
-async function ensureSchema() {
+async function ensureSchema(): Promise<void> {
   if (!schemaReady) {
     schemaReady = getClient()
       .execute(`
@@ -51,10 +89,10 @@ async function ensureSchema() {
         throw err;
       });
   }
-  return schemaReady;
+  await schemaReady;
 }
 
-function rowToRsvp(row) {
+function rowToRsvp(row: Row): RsvpEntry {
   return {
     id: String(row.id),
     guestName: String(row.guest_name),
@@ -68,17 +106,17 @@ function rowToRsvp(row) {
   };
 }
 
-async function readJsonRsvps() {
+async function readJsonRsvps(): Promise<RsvpEntry[]> {
   try {
     const raw = await fs.readFile(RSVPS_PATH, 'utf8');
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed) ? (parsed as RsvpEntry[]) : [];
   } catch {
     return [];
   }
 }
 
-function writeJsonRsvps(rsvps) {
+function writeJsonRsvps(rsvps: RsvpEntry[]): Promise<void> {
   jsonWriteQueue = jsonWriteQueue.then(async () => {
     await fs.mkdir(path.dirname(RSVPS_PATH), { recursive: true });
     const tmp = `${RSVPS_PATH}.tmp`;
@@ -88,7 +126,7 @@ function writeJsonRsvps(rsvps) {
   return jsonWriteQueue;
 }
 
-export async function listRsvps() {
+export async function listRsvps(): Promise<RsvpEntry[]> {
   if (isTursoEnabled()) {
     await ensureSchema();
     const res = await getClient().execute(
@@ -99,7 +137,19 @@ export async function listRsvps() {
   return readJsonRsvps();
 }
 
-export function summarize(rsvps, maxGuests = 100) {
+export function extractWishes(rsvps: RsvpEntry[]): WishItem[] {
+  return rsvps
+    .filter((r) => r.wish && r.wish.trim().length > 0)
+    .map((r) => ({
+      id: r.id,
+      guestName: r.guestName,
+      wish: r.wish.trim(),
+      createdAt: r.createdAt,
+    }))
+    .reverse();
+}
+
+export function summarize(rsvps: RsvpEntry[], maxGuests = 100): RsvpSummary {
   let confirmedGuests = 0;
   let confirmedAdults = 0;
   let confirmedKids = 0;
@@ -129,7 +179,9 @@ export function summarize(rsvps, maxGuests = 100) {
   };
 }
 
-export function validateRsvpInput(body) {
+export function validateRsvpInput(
+  body: Record<string, unknown>
+): { data?: RsvpInput; error?: string; status?: number } {
   const guestName = String(body?.guestName || '').trim().slice(0, 100);
   const attending = Boolean(body?.attending);
   const adults = attending ? Math.max(0, Math.min(10, Number(body?.adults) || 0)) : 0;
@@ -150,7 +202,19 @@ export function validateRsvpInput(body) {
   };
 }
 
-export async function createRsvp(input, maxGuests = 100, hostNames = 'the host') {
+export class StoreError extends Error {
+  status: number;
+  constructor(message: string, status = 500) {
+    super(message);
+    this.status = status;
+  }
+}
+
+export async function createRsvp(
+  input: RsvpInput,
+  maxGuests = 100,
+  hostNames = 'the host'
+): Promise<{ rsvp: RsvpEntry; summary: RsvpSummary }> {
   const id = crypto.randomUUID();
   const createdAt = new Date().toISOString();
 
@@ -167,11 +231,10 @@ export async function createRsvp(input, maxGuests = 100, hostNames = 'the host')
       if (input.attending && currentConfirmed + partySize > maxGuests) {
         await tx.rollback();
         const remaining = Math.max(0, maxGuests - currentConfirmed);
-        const err = new Error(
-          `Only ${remaining} spot(s) remain under the ${maxGuests}-guest limit. Please contact ${hostNames}.`
+        throw new StoreError(
+          `Only ${remaining} spot(s) remain under the ${maxGuests}-guest limit. Please contact ${hostNames}.`,
+          409
         );
-        err.status = 409;
-        throw err;
       }
 
       await tx.execute({
@@ -204,20 +267,22 @@ export async function createRsvp(input, maxGuests = 100, hostNames = 'the host')
   const rsvps = await readJsonRsvps();
   const currentSummary = summarize(rsvps, maxGuests);
   if (input.attending && currentSummary.confirmedGuests + input.adults + input.kids > maxGuests) {
-    const err = new Error(
-      `Only ${currentSummary.remainingSpots} spot(s) remain under the ${maxGuests}-guest limit. Please contact ${hostNames}.`
+    throw new StoreError(
+      `Only ${currentSummary.remainingSpots} spot(s) remain under the ${maxGuests}-guest limit. Please contact ${hostNames}.`,
+      409
     );
-    err.status = 409;
-    throw err;
   }
 
-  const entry = { id, ...input, createdAt };
+  const entry: RsvpEntry = { id, ...input, createdAt };
   rsvps.push(entry);
   await writeJsonRsvps(rsvps);
   return { rsvp: entry, summary: summarize(rsvps, maxGuests) };
 }
 
-export async function deleteRsvp(id, maxGuests = 100) {
+export async function deleteRsvp(
+  id: string,
+  maxGuests = 100
+): Promise<{ deleted: string; summary: RsvpSummary } | null> {
   if (isTursoEnabled()) {
     await ensureSchema();
     const res = await getClient().execute({
@@ -240,56 +305,12 @@ export async function deleteRsvp(id, maxGuests = 100) {
   return { deleted: id, summary: summarize(next, maxGuests) };
 }
 
-export function sendJson(res, status, data) {
-  const body = JSON.stringify(data);
-  res.writeHead(status, {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store',
-  });
-  res.end(body);
-}
-
-export async function readJsonBody(req) {
-  if (req.body && typeof req.body === 'object') {
-    return req.body;
-  }
-  if (typeof req.body === 'string') {
-    return req.body ? JSON.parse(req.body) : {};
-  }
-  return new Promise((resolve, reject) => {
-    let size = 0;
-    const chunks = [];
-    req.on('data', (chunk) => {
-      size += chunk.length;
-      if (size > 64 * 1024) {
-        const err = new Error('Payload too large');
-        err.status = 413;
-        reject(err);
-        req.destroy();
-        return;
-      }
-      chunks.push(chunk);
-    });
-    req.on('end', () => {
-      try {
-        const text = Buffer.concat(chunks).toString('utf8');
-        resolve(text ? JSON.parse(text) : {});
-      } catch {
-        const err = new Error('Invalid JSON');
-        err.status = 400;
-        reject(err);
-      }
-    });
-    req.on('error', reject);
-  });
-}
-
-function formatIcsDate(iso) {
+function formatIcsDate(iso: string): string {
   const d = new Date(iso);
   return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 }
 
-function escapeIcs(text = '') {
+function escapeIcs(text = ''): string {
   return String(text)
     .replace(/\\/g, '\\\\')
     .replace(/;/g, '\\;')
@@ -297,7 +318,7 @@ function escapeIcs(text = '') {
     .replace(/\n/g, '\\n');
 }
 
-export function buildIcs(config) {
+export function buildIcs(config: PartyConfig): string {
   const title = `${config.titlePrefix} ${config.childName}'s ${config.age}nd Birthday`;
   return [
     'BEGIN:VCALENDAR',
@@ -316,7 +337,7 @@ export function buildIcs(config) {
   ].join('\r\n');
 }
 
-function escapeCsv(val = '') {
+function escapeCsv(val: unknown = ''): string {
   const str = String(val ?? '');
   if (/[",\n\r]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`;
@@ -324,7 +345,7 @@ function escapeCsv(val = '') {
   return str;
 }
 
-export function buildCsv(rsvps) {
+export function buildCsv(rsvps: RsvpEntry[]): string {
   const header = [
     'Guest Name',
     'Status',
