@@ -1,12 +1,12 @@
 :root {
-  /* Dusty Pink, Warm Beige, Ivory White & Garden Sage Palette */
+  /* Dusty Pink, Warm Beige, Ivory White & Botanical Florals Palette */
   --ivory: #fffdf9;
   --cream: #faf6f0;
   --beige-light: #f4ece1;
   --beige-mid: #e6d8c7;
   --beige-border: #d8c6b2;
 
-  --dusty-pink-light: #f2dfe4;
+  --dusty-pink-light: #f3e1e6;
   --dusty-pink: #d59dab;
   --dusty-pink-mid: #bf7f90;
   --dusty-pink-deep: #9c5d6e;
@@ -15,16 +15,16 @@
   --sage: #8b9c81;
   --sage-deep: #64755b;
 
-  --lavender-soft: #e3d7e8;
-  --buttercream: #f2e5c6;
+  --gold: #c89b54;
+  --gold-light: #e7cf9c;
 
-  --ink-heading: #463238;
-  --ink-body: #624e53;
-  --ink-muted: #8c787d;
+  --ink-heading: #4a2f38;
+  --ink-body: #634951;
+  --ink-muted: #8c747b;
 
-  --shadow-soft: 0 22px 54px rgba(107, 74, 82, 0.11);
-  --shadow-card: 0 10px 28px rgba(107, 74, 82, 0.07);
-  --radius-xl: 30px;
+  --shadow-soft: 0 20px 50px rgba(130, 82, 95, 0.12);
+  --shadow-card: 0 10px 28px rgba(130, 82, 95, 0.08);
+  --radius-xl: 28px;
   --radius-lg: 20px;
   --radius-md: 14px;
 }
@@ -45,10 +45,10 @@ body {
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--ink-body);
   background:
-    radial-gradient(circle at 12% 8%, rgba(213, 157, 171, 0.28), transparent 40%),
-    radial-gradient(circle at 88% 14%, rgba(231, 237, 227, 0.65), transparent 38%),
-    radial-gradient(circle at 50% 82%, rgba(230, 216, 199, 0.55), transparent 48%),
-    linear-gradient(180deg, var(--cream) 0%, var(--beige-light) 52%, #f9f3eb 100%);
+    radial-gradient(circle at 12% 10%, rgba(213, 157, 171, 0.34), transparent 42%),
+    radial-gradient(circle at 88% 16%, rgba(231, 237, 227, 0.55), transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(230, 216, 199, 0.55), transparent 48%),
+    linear-gradient(180deg, var(--ivory) 0%, var(--beige-light) 55%, var(--cream) 100%);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -72,7 +72,7 @@ body {
   justify-content: center;
   padding: 20px;
   background:
-    radial-gradient(circle at 50% 35%, rgba(255, 253, 249, 0.96), rgba(244, 236, 225, 0.98));
+    radial-gradient(circle at 50% 35%, rgba(255, 253, 249, 0.96), rgba(244, 234, 224, 0.98));
   transition: opacity 0.65s ease, visibility 0.65s ease;
 }
 
@@ -91,12 +91,12 @@ body {
 .envelope-card {
   position: relative;
   border-radius: var(--radius-xl);
-  background: linear-gradient(165deg, var(--ivory) 0%, #f5ece1 100%);
-  border: 1.5px solid var(--beige-border);
-  box-shadow: 0 26px 64px rgba(107, 74, 82, 0.16);
+  background: linear-gradient(160deg, var(--ivory) 0%, #f5ece2 100%);
+  border: 1.5px solid rgba(200, 155, 84, 0.45);
+  box-shadow: 0 24px 60px rgba(130, 82, 95, 0.17);
   overflow: hidden;
   text-align: center;
-  transition: transform 0.55s ease, opacity 0.55s ease;
+  transition: transform 0.6s ease, opacity 0.6s ease;
 }
 
 .envelope-card.is-opening {
@@ -106,11 +106,11 @@ body {
 
 .envelope-flap {
   height: 92px;
-  background: linear-gradient(180deg, #ecd8dd 0%, #e4c7cf 100%);
+  background: linear-gradient(180deg, #eedbe0 0%, #e4c6ce 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  border-bottom: 1px solid rgba(191, 127, 144, 0.25);
+  border-bottom: 1px solid rgba(200, 155, 84, 0.35);
   transform-origin: top center;
-  transition: transform 0.5s ease;
+  transition: transform 0.55s ease;
 }
 
 .envelope-card.is-opening .envelope-flap {
@@ -123,27 +123,25 @@ body {
 
 .envelope-kicker {
   margin: 0 0 8px;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--sage-deep);
+  color: var(--gold);
 }
 
 .envelope-name {
   margin: 0;
   font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(2.1rem, 6vw, 2.75rem);
+  font-size: clamp(2rem, 6vw, 2.65rem);
   font-weight: 600;
   color: var(--ink-heading);
 }
 
 .envelope-sub {
   margin: 4px 0 26px;
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-size: 1.65rem;
-  font-weight: 500;
+  font-family: var(--font-script), cursive;
+  font-size: 2.15rem;
   color: var(--dusty-pink-deep);
 }
 
@@ -160,29 +158,34 @@ body {
 }
 
 .wax-seal-ring {
-  width: 84px;
-  height: 84px;
+  width: 82px;
+  height: 82px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 30% 28%, #e2b2be, #be7e8f 74%, #9e5f70 100%);
-  color: var(--ivory);
-  border: 3px solid var(--beige-mid);
-  box-shadow: 0 12px 26px rgba(156, 93, 110, 0.32), inset 0 2px 8px rgba(255, 255, 255, 0.4);
+  background: radial-gradient(circle at 30% 30%, #e2b3bf, #be7e8f 75%, #9c5d6e 100%);
+  color: #fff8eb;
+  border: 3px solid var(--gold-light);
+  box-shadow: 0 10px 24px rgba(156, 93, 110, 0.34), inset 0 2px 8px rgba(255, 255, 255, 0.42);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
-  animation: pulseSeal 2.8s ease-in-out infinite;
+  animation: pulseSeal 2.6s ease-in-out infinite;
 }
 
 .wax-seal-btn:hover .wax-seal-ring,
 .wax-seal-btn:focus-visible .wax-seal-ring {
   transform: scale(1.07);
-  box-shadow: 0 14px 30px rgba(156, 93, 110, 0.42);
+  box-shadow: 0 14px 30px rgba(156, 93, 110, 0.44);
+}
+
+.seal-crown {
+  width: 36px;
+  height: 28px;
 }
 
 .wax-seal-label {
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--dusty-pink-deep);
 }
@@ -201,17 +204,17 @@ body {
   padding: 28px 18px 64px;
 }
 
-/* Arched Garden Hero Card */
+/* Hero Card (First Design's Royal Frame + Dusty Pink/Beige/White Florals) */
 .hero-section {
-  margin-bottom: 48px;
+  margin-bottom: 44px;
 }
 
 .hero-card {
   position: relative;
-  background: linear-gradient(180deg, rgba(255, 253, 249, 0.96) 0%, rgba(250, 245, 238, 0.97) 100%);
-  border: 1.5px solid var(--beige-border);
-  border-radius: 220px 220px var(--radius-xl) var(--radius-xl);
-  padding: 52px 28px 0;
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.96) 0%, rgba(248, 240, 233, 0.97) 100%);
+  border: 1.5px solid rgba(200, 155, 84, 0.45);
+  border-radius: var(--radius-xl);
+  padding: 36px 26px 0;
   text-align: center;
   box-shadow: var(--shadow-soft);
   overflow: hidden;
@@ -220,25 +223,64 @@ body {
 .hero-card::before {
   content: "";
   position: absolute;
-  inset: 12px;
-  border-radius: 208px 208px 20px 20px;
-  border: 1px solid rgba(191, 127, 144, 0.25);
+  inset: 10px;
+  border-radius: 20px;
+  border: 1px dashed rgba(200, 155, 84, 0.36);
   pointer-events: none;
 }
 
-.hero-floral-top {
-  width: min(320px, 80vw);
-  margin: 0 auto 10px;
+.floral-corner {
+  position: absolute;
+  top: 4px;
+  width: clamp(92px, 18vw, 146px);
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floral-corner-left {
+  left: 4px;
+}
+
+.floral-corner-right {
+  right: 4px;
+  transform: scaleX(-1);
+}
+
+.hero-ornament-top,
+.hero-eyebrow,
+.hero-title-wrap,
+.hero-script,
+.hero-tagline,
+.hero-date-pill,
+.countdown,
+.hero-actions {
+  position: relative;
+  z-index: 2;
+}
+
+.tiara-svg {
+  width: min(250px, 68vw);
+  height: auto;
   display: block;
+  margin: 0 auto 6px;
 }
 
 .hero-eyebrow {
   margin: 0 0 10px;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--sage-deep);
+  color: var(--gold);
+}
+
+.hero-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .hero-title {
@@ -251,34 +293,42 @@ body {
 
 .title-prefix {
   display: block;
-  font-size: clamp(1.3rem, 3.6vw, 1.75rem);
+  font-size: clamp(1.35rem, 3.8vw, 1.85rem);
   font-style: italic;
-  font-weight: 500;
   color: var(--dusty-pink-deep);
   letter-spacing: 0.04em;
 }
 
 .title-name {
   display: block;
-  font-size: clamp(3.1rem, 10vw, 4.9rem);
+  font-size: clamp(3rem, 10vw, 4.7rem);
   letter-spacing: 0.01em;
 }
 
+.fairy-svg {
+  width: 72px;
+  height: 72px;
+  animation: floatFairy 4.2s ease-in-out infinite;
+}
+
+@keyframes floatFairy {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
 .hero-script {
-  margin: 4px 0 16px;
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(1.9rem, 6vw, 2.7rem);
+  margin: 4px 0 14px;
+  font-family: var(--font-script), cursive;
+  font-size: clamp(2.2rem, 7vw, 3.2rem);
   color: var(--dusty-pink-deep);
   line-height: 1.15;
 }
 
 .hero-tagline {
   max-width: 500px;
-  margin: 0 auto 24px;
+  margin: 0 auto 22px;
   font-size: 0.98rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--ink-body);
 }
 
@@ -299,7 +349,7 @@ body {
 }
 
 .dot-sep {
-  color: var(--dusty-pink-mid);
+  color: var(--gold);
 }
 
 /* Countdown */
@@ -313,27 +363,27 @@ body {
 
 .countdown-box {
   background: var(--ivory);
-  border: 1px solid var(--beige-border);
+  border: 1px solid rgba(200, 155, 84, 0.34);
   border-radius: 16px;
   padding: 12px 6px;
-  box-shadow: 0 6px 16px rgba(107, 74, 82, 0.06);
+  box-shadow: 0 6px 16px rgba(130, 82, 95, 0.07);
 }
 
 .countdown-num {
   display: block;
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.9rem;
-  font-weight: 600;
+  font-size: 1.85rem;
+  font-weight: 700;
   line-height: 1;
   color: var(--ink-heading);
 }
 
 .countdown-label {
   display: block;
-  margin-top: 5px;
+  margin-top: 4px;
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -344,7 +394,7 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .btn {
@@ -378,13 +428,13 @@ body {
 }
 
 .btn-primary:hover:not(:disabled) {
-  box-shadow: 0 14px 26px rgba(156, 93, 110, 0.34);
+  box-shadow: 0 14px 26px rgba(156, 93, 110, 0.35);
 }
 
 .btn-secondary {
   background: var(--ivory);
-  color: var(--ink-heading);
-  border: 1.5px solid var(--beige-border);
+  color: var(--dusty-pink-deep);
+  border: 1.5px solid rgba(200, 155, 84, 0.52);
 }
 
 .btn-secondary:hover:not(:disabled) {
@@ -403,20 +453,20 @@ body {
   font-size: 1rem;
 }
 
-.garden-divider {
-  margin: 10px -28px 0;
+.castle-divider {
+  margin: 6px -26px 0;
   line-height: 0;
 }
 
-.garden-divider svg {
+.castle-divider svg {
   width: 100%;
-  max-height: 124px;
+  max-height: 132px;
   display: block;
 }
 
 /* Sections */
 .section {
-  margin-bottom: 46px;
+  margin-bottom: 44px;
 }
 
 .section-header {
@@ -426,18 +476,18 @@ body {
 
 .section-kicker {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--sage-deep);
+  color: var(--gold);
   margin-bottom: 6px;
 }
 
 .section-title {
   margin: 0;
   font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-size: clamp(1.95rem, 5vw, 2.55rem);
   font-weight: 600;
   color: var(--ink-heading);
 }
@@ -447,7 +497,6 @@ body {
   color: var(--dusty-pink-deep);
 }
 
-/* Color Swatches for Dress Code */
 .palette-swatches {
   display: flex;
   justify-content: center;
@@ -460,7 +509,7 @@ body {
   height: 22px;
   border-radius: 50%;
   border: 2px solid var(--ivory);
-  box-shadow: 0 2px 6px rgba(70, 50, 56, 0.14);
+  box-shadow: 0 2px 6px rgba(74, 47, 56, 0.14);
 }
 
 /* Details Grid */
@@ -474,7 +523,7 @@ body {
   background: rgba(255, 253, 249, 0.94);
   border: 1px solid var(--beige-border);
   border-radius: var(--radius-lg);
-  padding: 26px 20px;
+  padding: 24px 20px;
   text-align: center;
   box-shadow: var(--shadow-card);
 }
@@ -498,7 +547,7 @@ body {
 .detail-card h3 {
   margin: 0 0 8px;
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.4rem;
+  font-size: 1.38rem;
   color: var(--ink-heading);
 }
 
@@ -512,7 +561,7 @@ body {
 .detail-secondary {
   margin: 0;
   font-size: 0.9rem;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--ink-muted);
 }
 
@@ -545,7 +594,7 @@ body {
   top: 14px;
   bottom: 14px;
   width: 2px;
-  background: linear-gradient(180deg, var(--sage), var(--dusty-pink), var(--beige-border));
+  background: linear-gradient(180deg, var(--gold-light), var(--dusty-pink), var(--sage));
 }
 
 .timeline-item {
@@ -566,10 +615,10 @@ body {
   height: 24px;
   border-radius: 50%;
   background: var(--ivory);
-  border: 2px solid var(--dusty-pink-mid);
+  border: 2px solid var(--gold);
   display: grid;
   place-items: center;
-  color: var(--sage-deep);
+  color: var(--dusty-pink-deep);
   font-size: 0.72rem;
 }
 
@@ -583,9 +632,9 @@ body {
 
 .timeline-time {
   display: inline-block;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--dusty-pink-deep);
   margin-bottom: 4px;
@@ -594,7 +643,7 @@ body {
 .timeline-title {
   margin: 0 0 4px;
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.35rem;
+  font-size: 1.32rem;
   color: var(--ink-heading);
 }
 
@@ -608,9 +657,9 @@ body {
 /* Note Card */
 .note-card {
   background: linear-gradient(145deg, var(--ivory), #f6ede4);
-  border: 1.5px solid var(--beige-border);
+  border: 1.5px solid rgba(200, 155, 84, 0.36);
   border-radius: var(--radius-xl);
-  padding: 32px 28px;
+  padding: 30px 28px;
   text-align: center;
   box-shadow: var(--shadow-card);
 }
@@ -618,7 +667,7 @@ body {
 .note-title {
   margin: 0 0 12px;
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.95rem;
+  font-size: 1.9rem;
   color: var(--ink-heading);
 }
 
@@ -638,9 +687,9 @@ body {
 /* RSVP Card */
 .rsvp-card {
   background: var(--ivory);
-  border: 1.5px solid var(--beige-border);
+  border: 1.5px solid rgba(200, 155, 84, 0.42);
   border-radius: var(--radius-xl);
-  padding: 36px 28px;
+  padding: 34px 28px;
   box-shadow: var(--shadow-soft);
 }
 
@@ -952,7 +1001,7 @@ body {
 .auth-card,
 .dash-card {
   background: var(--ivory);
-  border: 1.5px solid var(--beige-border);
+  border: 1.5px solid rgba(200, 155, 84, 0.38);
   border-radius: 22px;
   padding: 28px;
   box-shadow: var(--shadow-card);
@@ -1078,20 +1127,20 @@ body {
   }
 
   .hero-card {
-    border-radius: 140px 140px var(--radius-lg) var(--radius-lg);
-    padding: 38px 18px 0;
+    padding: 28px 18px 0;
   }
 
-  .hero-card::before {
-    border-radius: 130px 130px 14px 14px;
-  }
-
-  .garden-divider {
-    margin: 10px -18px 0;
+  .castle-divider {
+    margin: 6px -18px 0;
   }
 
   .rsvp-card {
     padding: 26px 18px;
+  }
+
+  .fairy-svg {
+    width: 58px;
+    height: 58px;
   }
 }
 

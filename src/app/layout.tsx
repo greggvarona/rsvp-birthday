@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Quicksand } from 'next/font/google';
+import { Cormorant_Garamond, Great_Vibes, Quicksand } from 'next/font/google';
 import { readConfig } from '@/lib/config';
 import './globals.css';
 
@@ -8,6 +8,13 @@ const cormorant = Cormorant_Garamond({
   weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
   variable: '--font-serif',
+  display: 'swap',
+});
+
+const greatVibes = Great_Vibes({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-script',
   display: 'swap',
 });
 
@@ -29,7 +36,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${quicksand.variable}`}>
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${greatVibes.variable} ${quicksand.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

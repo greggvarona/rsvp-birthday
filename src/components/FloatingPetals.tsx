@@ -24,33 +24,62 @@ export function FloatingPetals() {
     resize();
     window.addEventListener('resize', resize);
 
-    const colors = [
-      'rgba(213, 157, 171, 0.42)', // dusty pink
-      'rgba(232, 214, 195, 0.5)',  // warm beige
-      'rgba(255, 253, 249, 0.7)',  // ivory white
-      'rgba(169, 184, 159, 0.35)', // soft sage
-    ];
-
-    const petals = Array.from({ length: 26 }, () => ({
+    // Subtle fairy-dust sparkles
+    const sparkles = Array.from({ length: 20 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      rx: 3 + Math.random() * 4.5,
-      ry: 1.8 + Math.random() * 2.6,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: 0.22 + Math.random() * 0.38,
-      rot: Math.random() * Math.PI * 2,
-      vrot: (Math.random() - 0.5) * 0.012,
+      r: 1.2 + Math.random() * 2.1,
+      vy: -0.14 - Math.random() * 0.28,
+      vx: (Math.random() - 0.5) * 0.2,
       phase: Math.random() * Math.PI * 2,
-      color: colors[Math.floor(Math.random() * colors.length)],
+      gold: Math.random() > 0.45,
+    }));
+
+    // Gentle drifting dusty-pink & ivory petals
+    const petalColors = [
+      'rgba(213, 157, 171, 0.36)',
+      'rgba(232, 214, 195, 0.44)',
+      'rgba(255, 253, 249, 0.65)',
+    ];
+    const petals = Array.from({ length: 14 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      rx: 3 + Math.random() * 4,
+      ry: 1.8 + Math.random() * 2.2,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: 0.2 + Math.random() * 0.3,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.01,
+      phase: Math.random() * Math.PI * 2,
+      color: petalColors[Math.floor(Math.random() * petalColors.length)],
     }));
 
     const frame = (t: number) => {
       ctx.clearRect(0, 0, width, height);
+
+      for (const s of sparkles) {
+        s.x += s.vx;
+        s.y += s.vy;
+        if (s.y < -10) {
+          s.y = height + 10;
+          s.x = Math.random() * width;
+        }
+        if (s.x < -10) s.x = width + 10;
+        if (s.x > width + 10) s.x = -10;
+
+        const alpha = 0.2 + 0.5 * (0.5 + 0.5 * Math.sin(t * 0.002 + s.phase));
+        ctx.fillStyle = s.gold
+          ? `rgba(207, 165, 94, ${alpha})`
+          : `rgba(213, 157, 171, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       for (const p of petals) {
-        p.x += p.vx + Math.sin(t * 0.0008 + p.phase) * 0.22;
+        p.x += p.vx + Math.sin(t * 0.0008 + p.phase) * 0.2;
         p.y += p.vy;
         p.rot += p.vrot;
-
         if (p.y > height + 16) {
           p.y = -14;
           p.x = Math.random() * width;
@@ -67,6 +96,7 @@ export function FloatingPetals() {
         ctx.fill();
         ctx.restore();
       }
+
       rafId = requestAnimationFrame(frame);
     };
 

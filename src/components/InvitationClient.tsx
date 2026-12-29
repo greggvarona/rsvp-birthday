@@ -6,9 +6,11 @@ import type { PublicPartyConfig } from '@/lib/config';
 import type { RsvpSummary, WishItem } from '@/lib/store';
 import { FloatingPetals } from './FloatingPetals';
 import {
-  FairyGardenMeadowDivider,
-  FloralGarlandTop,
-  WaxSealRoseIcon,
+  EnchantedFairy,
+  FloralCastleDivider,
+  FloralCornerSprig,
+  PrincessTiaraWithFlorals,
+  WaxSealCrownIcon,
 } from './FloralArtwork';
 
 interface Props {
@@ -26,7 +28,6 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
   const [summary, setSummary] = useState<RsvpSummary>(initialSummary);
   const [wishes, setWishes] = useState<WishItem[]>(initialWishes);
 
-  // RSVP form state
   const [guestName, setGuestName] = useState('');
   const [attending, setAttending] = useState(true);
   const [adults, setAdults] = useState(2);
@@ -157,9 +158,9 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
           <div className={`envelope-card${envelopeOpening ? ' is-opening' : ''}`}>
             <div className="envelope-flap" />
             <div className="envelope-body">
-              <p className="envelope-kicker">A Garden Floral Invitation</p>
+              <p className="envelope-kicker">A Royal Floral Invitation</p>
               <h1 className="envelope-name">{fullName}</h1>
-              <p className="envelope-sub">{config.headline}</p>
+              <p className="envelope-sub">{config.headline}!</p>
               <button
                 type="button"
                 className="wax-seal-btn"
@@ -167,7 +168,7 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
                 aria-label="Open Invitation"
               >
                 <span className="wax-seal-ring">
-                  <WaxSealRoseIcon />
+                  <WaxSealCrownIcon />
                 </span>
                 <span className="wax-seal-label">Tap to Open</span>
               </button>
@@ -178,19 +179,27 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
 
       {/* Main Invitation */}
       <main className="invitation-main" aria-hidden={!envelopeHidden}>
-        {/* Arched Floral Hero */}
+        {/* Hero Card: First Version's Castle + Tiara + Fairy, Styled with Dusty Pink / Beige / White Florals */}
         <section className="hero-section">
           <div className="hero-card">
-            <FloralGarlandTop />
+            <FloralCornerSprig side="left" />
+            <FloralCornerSprig side="right" />
 
-            <p className="hero-eyebrow">You Are Warmly Invited To Celebrate</p>
+            <div className="hero-ornament-top">
+              <PrincessTiaraWithFlorals />
+            </div>
 
-            <h1 className="hero-title">
-              <span className="title-prefix">{config.titlePrefix}</span>
-              <span className="title-name">{config.childName}</span>
-            </h1>
+            <p className="hero-eyebrow">You Are Royally Invited To Celebrate</p>
 
-            <p className="hero-script">{config.headline}</p>
+            <div className="hero-title-wrap">
+              <h1 className="hero-title">
+                <span className="title-prefix">{config.titlePrefix}</span>
+                <span className="title-name">{config.childName}</span>
+              </h1>
+              <EnchantedFairy />
+            </div>
+
+            <p className="hero-script">{config.headline}!</p>
             <p className="hero-tagline">{config.tagline}</p>
 
             <div className="hero-date-pill">
@@ -229,17 +238,15 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
               </a>
             </div>
 
-            <FairyGardenMeadowDivider />
+            <FloralCastleDivider />
           </div>
         </section>
 
         {/* Details */}
         <section className="section" id="details-section">
           <div className="section-header">
-            <span className="section-kicker">The Garden Details</span>
-            <h2 className="section-title">
-              When, Where &amp; <em>What to Wear</em>
-            </h2>
+            <span className="section-kicker">The Royal Details</span>
+            <h2 className="section-title">When, Where &amp; What to Wear</h2>
           </div>
 
           <div className="details-grid">
@@ -249,7 +256,10 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
                   <rect x="5" y="8" width="26" height="22" rx="5" stroke="currentColor" strokeWidth="2" />
                   <path d="M5 14H31" stroke="currentColor" strokeWidth="2" />
                   <path d="M12 5V10M24 5V10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <circle cx="18" cy="22" r="3" fill="currentColor" />
+                  <path
+                    d="M18 19L19.4 21.8L22.5 22.2L20.2 24.4L20.8 27.5L18 26L15.2 27.5L15.8 24.4L13.5 22.2L16.6 21.8L18 19Z"
+                    fill="currentColor"
+                  />
                 </svg>
               </div>
               <h3>Date &amp; Time</h3>
@@ -268,7 +278,7 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
                   <circle cx="18" cy="14.5" r="3.8" stroke="currentColor" strokeWidth="2" />
                 </svg>
               </div>
-              <h3>Garden Venue</h3>
+              <h3>Enchanted Venue</h3>
               <p className="detail-primary">{config.venueName}</p>
               <p className="detail-secondary">{config.venueAddress}</p>
               <a
@@ -294,7 +304,10 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
               <h3>Dress Code</h3>
               <p className="detail-primary">Dusty Pink, Beige &amp; Florals</p>
               <p className="detail-secondary">{config.dressCode}</p>
-              <div className="palette-swatches" aria-label="Theme colors: dusty pink, warm beige, ivory white, garden sage">
+              <div
+                className="palette-swatches"
+                aria-label="Theme colors: dusty pink, warm beige, ivory white, garden sage"
+              >
                 <span className="swatch" style={{ background: '#D59DAB' }} title="Dusty Pink" />
                 <span className="swatch" style={{ background: '#E6D8C7' }} title="Warm Beige" />
                 <span className="swatch" style={{ background: '#FFFDF9' }} title="Ivory White" />
@@ -307,10 +320,8 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
         {/* Schedule */}
         <section className="section" id="schedule-section">
           <div className="section-header">
-            <span className="section-kicker">An Enchanted Afternoon</span>
-            <h2 className="section-title">
-              Garden <em>Schedule</em>
-            </h2>
+            <span className="section-kicker">A Magical Afternoon</span>
+            <h2 className="section-title">Enchanted Schedule</h2>
           </div>
           <ol className="timeline">
             {config.schedule.map((item) => (
@@ -345,15 +356,13 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
           <div className="rsvp-card">
             <div className="section-header">
               <span className="section-kicker">Kindly Reply By {config.rsvpDeadline}</span>
-              <h2 className="section-title">
-                RSVP to the <em>Garden Party</em>
-              </h2>
+              <h2 className="section-title">RSVP to the Royal Garden</h2>
               <div className="capacity-pill" aria-live="polite">
                 <span className="capacity-dot" />
                 <span>
                   {summary.remainingSpots <= 0
-                    ? `All ${summary.maxGuests} garden seats are currently reserved`
-                    : `${summary.confirmedGuests} of ${summary.maxGuests} garden seats reserved (${summary.remainingSpots} left)`}
+                    ? `All ${summary.maxGuests} royal seats are currently reserved`
+                    : `${summary.confirmedGuests} of ${summary.maxGuests} royal seats reserved (${summary.remainingSpots} left)`}
                 </span>
               </div>
             </div>
@@ -362,7 +371,7 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
               <div className="rsvp-success">
                 <div className="success-badge" aria-hidden="true">
                   <svg viewBox="0 0 48 48" fill="none">
-                    <circle cx="24" cy="24" r="22" fill="#F2DFE4" stroke="#C58898" strokeWidth="2" />
+                    <circle cx="24" cy="24" r="22" fill="#F3E1E6" stroke="#C89B54" strokeWidth="2" />
                     <path
                       d="M15 24.5L21 30.5L33 18.5"
                       stroke="#9C5D6E"
@@ -374,7 +383,7 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
                 </div>
                 <h3>
                   {submittedInfo.attending
-                    ? `See You in the Garden, ${submittedInfo.guestName}!`
+                    ? `See You in the Royal Garden, ${submittedInfo.guestName}!`
                     : `Thank You for Letting Us Know, ${submittedInfo.guestName}`}
                 </h3>
                 <p>
@@ -386,7 +395,7 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
                       } kid${submittedInfo.kids === 1 ? '' : 's'}) for ${fullName}'s ${
                         config.age
                       }nd birthday.`
-                    : "We'll miss you at the party, and we're so grateful for your warm wishes!"}
+                    : "We'll miss you at the party, and we're so grateful for your warm thoughts!"}
                 </p>
                 <div className="hero-actions">
                   <a href="/api/calendar.ics" className="btn btn-secondary" download>
@@ -429,7 +438,7 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
                       />
                       <span className="attendance-box">
                         <span className="attendance-title">Joyfully Accepts</span>
-                        <span className="attendance-sub">We&apos;ll be there in our florals!</span>
+                        <span className="attendance-sub">We&apos;ll be there with fairy dust!</span>
                       </span>
                     </label>
                     <label className="attendance-option">
@@ -441,7 +450,7 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
                       />
                       <span className="attendance-box">
                         <span className="attendance-title">Regretfully Declines</span>
-                        <span className="attendance-sub">Sending warm wishes from afar</span>
+                        <span className="attendance-sub">Sending sweet wishes from afar</span>
                       </span>
                     </label>
                   </div>
@@ -528,13 +537,13 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
 
                 <div className="form-group">
                   <label htmlFor="guest-wish">
-                    Leave a Garden Wish for {config.childName} <span className="opt">(optional)</span>
+                    Leave a Fairy Wish for {config.childName} <span className="opt">(optional)</span>
                   </label>
                   <textarea
                     id="guest-wish"
                     rows={3}
                     maxLength={400}
-                    placeholder="Write a sweet 2nd birthday wish for the Wishes Wall..."
+                    placeholder="Write a sweet 2nd birthday wish for the Fairy Wishes Wall..."
                     value={wish}
                     onChange={(e) => setWish(e.target.value)}
                   />
@@ -547,7 +556,7 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
                 )}
 
                 <button type="submit" className="btn btn-primary btn-full" disabled={submitting}>
-                  {submitting ? 'Sending RSVP...' : 'Send Garden RSVP'}
+                  {submitting ? 'Sending Royal RSVP...' : 'Send Royal RSVP'}
                 </button>
               </form>
             )}
@@ -558,9 +567,7 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
         <section className="section" id="wishes-section">
           <div className="section-header">
             <span className="section-kicker">Sprinkled With Love</span>
-            <h2 className="section-title">
-              Fairy Garden <em>Wishes</em>
-            </h2>
+            <h2 className="section-title">Fairy Wishes Wall</h2>
           </div>
           <div className="wishes-grid">
             {wishes.length === 0 ? (
@@ -580,7 +587,7 @@ export function InvitationClient({ config, initialSummary, initialWishes }: Prop
 
         <footer className="site-footer">
           <p>
-            Made with love &amp; blooms for {fullName}&apos;s {config.age}nd Birthday
+            Made with fairy dust &amp; blooms for {fullName}&apos;s {config.age}nd Birthday
           </p>
           <Link href="/host" className="host-link">
             Host RSVP Dashboard
