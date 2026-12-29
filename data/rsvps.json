@@ -1,0 +1,24 @@
+[
+  {
+    "id": "seed-1",
+    "guestName": "Tita Clara & Family",
+    "attending": true,
+    "adults": 2,
+    "kids": 1,
+    "contact": "",
+    "dietary": "",
+    "wish": "Happy 2nd birthday, sweet Princess Amelia! May your day sparkle with fairy dust and giggles.",
+    "createdAt": "2026-12-29T00:00:00.000Z"
+  },
+  {
+    "id": "seed-2",
+    "guestName": "Lolo & Lola",
+    "attending": true,
+    "adults": 2,
+    "kids": 0,
+    "contact": "",
+    "dietary": "",
+    "wish": "Can't wait to celebrate our little fairy princess turning two! Sending the biggest hugs.",
+    "createdAt": "2026-12-29T00:05:00.000Z"
+  }
+]

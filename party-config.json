@@ -1,0 +1,43 @@
+{
+  "childName": "Amelia",
+  "titlePrefix": "Princess",
+  "age": 2,
+  "headline": "is turning Two!",
+  "tagline": "Step into an enchanted soft-pink garden of princesses, fairies, and sweet wishes.",
+  "eventDateISO": "2027-02-14T14:00:00+08:00",
+  "eventEndISO": "2027-02-14T17:00:00+08:00",
+  "displayDate": "Sunday, February 14, 2027",
+  "displayTime": "2:00 PM – 5:00 PM",
+  "venueName": "The Rose Garden Pavilion",
+  "venueAddress": "123 Blossom Lane, Makati City",
+  "mapsUrl": "https://maps.google.com/?q=Makati+City",
+  "dressCode": "Soft pink, pastel garden attire, or little fairy wings & tiaras",
+  "giftNote": "Your love and presence are the greatest gift of all. If you'd like to bring a little something, picture books or gentle toddler toys are warmly appreciated.",
+  "hostNames": "Mom & Dad",
+  "hostContact": "+63 917 000 0000",
+  "rsvpDeadline": "February 1, 2027",
+  "maxGuests": 100,
+  "hostPin": "princess2",
+  "schedule": [
+    {
+      "time": "2:00 PM",
+      "title": "Enchanted Arrival & Fairy Wings",
+      "description": "Pick up your fairy wand, flower crown, and take photos at the castle arch."
+    },
+    {
+      "time": "2:45 PM",
+      "title": "Royal Tea & Sweet Treats",
+      "description": "Light bites, toddler-friendly finger foods, and pastel pink refreshments."
+    },
+    {
+      "time": "3:30 PM",
+      "title": "Bubble Fairies & Storytime",
+      "description": "Gentle magic bubbles, soft music, and a cozy fairytale puppet show."
+    },
+    {
+      "time": "4:15 PM",
+      "title": "Wish Upon a Star & Cake",
+      "description": "Singing Happy 2nd Birthday, blowing out two candles, and parting fairy favors."
+    }
+  ]
+}

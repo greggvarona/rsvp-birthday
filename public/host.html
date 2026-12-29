@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host RSVP Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .host-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 18px 64px;
+      position: relative;
+      z-index: 2;
+    }
+    .host-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .host-top h1 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.2rem;
+      color: var(--plum-heading);
+    }
+    .auth-card, .dash-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(207, 163, 89, 0.38);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+    .auth-card {
+      max-width: 420px;
+      margin: 40px auto;
+      text-align: center;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: #fff7fa;
+      border: 1px solid rgba(224, 126, 162, 0.28);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-num {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--plum-heading);
+    }
+    .stat-lbl {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--plum-muted);
+    }
+    .progress-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: #fae2ec;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f19bbd, #c6628a);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(224, 126, 162, 0.2);
+      vertical-align: top;
+    }
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--plum-muted);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-yes {
+      background: #e9f8ef;
+      color: #266b43;
+    }
+    .badge-no {
+      background: #fbe8ee;
+      color: #9e3d5d;
+    }
+    .del-btn {
+      background: none;
+      border: 1px solid rgba(184, 88, 127, 0.35);
+      color: var(--pink-deep);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .del-btn:hover {
+      background: #fdeaf2;
+    }
+  </style>
+</head>
+<body>
+  <div class="host-wrap">
+    <div class="host-top">
+      <h1>Host RSVP Dashboard</h1>
+      <div class="hero-actions" style="margin:0;">
+        <a href="/" class="btn btn-secondary">&larr; Back to Invitation</a>
+        <a id="export-btn" href="#" class="btn btn-primary" hidden>Export CSV</a>
+      </div>
+    </div>
+
+    <div id="auth-card" class="auth-card">
+      <h2 class="section-title" style="font-size:1.7rem;margin-bottom:8px;">Enter Host Passcode</h2>
+      <p class="detail-secondary" style="margin-bottom:18px;">Default passcode in <code>party-config.json</code> is <strong>princess2</strong>.</p>
+      <form id="pin-form" class="rsvp-form">
+        <div class="form-group">
+          <input id="pin-input" type="password" placeholder="Host passcode" required style="width:100%;padding:12px 15px;border-radius:12px;border:1.5px solid rgba(224,126,162,0.35);font-family:inherit;font-size:1rem;" />
+        </div>
+        <p id="pin-error" class="form-error" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Unlock Guest List</button>
+      </form>
+    </div>
+
+    <div id="dash-card" class="dash-card" hidden>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Guest</th>
+              <th>Status</th>
+              <th>Party Size</th>
+              <th>Contact</th>
+              <th>Dietary / Notes</th>
+              <th>Wish</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="rsvp-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    let currentPin = sessionStorage.getItem('hostPin') || '';
+
+    function esc(s = '') {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    async function loadDashboard(pin) {
+      const res = await fetch('/api/host/rsvps', { headers: { 'x-host-pin': pin } });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Unauthorized');
+
+      currentPin = pin;
+      sessionStorage.setItem('hostPin', pin);
+      $('auth-card').hidden = true;
+      $('dash-card').hidden = false;
+      const exportBtn = $('export-btn');
+      exportBtn.hidden = false;
+      exportBtn.href = `/api/host/export.csv?pin=${encodeURIComponent(pin)}`;
+
+      const s = data.summary;
+      const pct = Math.min(100, Math.round((s.confirmedGuests / (s.maxGuests || 100)) * 100));
+      $('progress-fill').style.width = `${pct}%`;
+
+      $('stats-grid').innerHTML = `
+        <div class="stat-box"><span class="stat-num">${s.confirmedGuests} / ${s.maxGuests}</span><span class="stat-lbl">Confirmed Guests</span></div>
+        <div class="stat-box"><span class="stat-num">${s.confirmedAdults}</span><span class="stat-lbl">Adults</span></div>
+        <div class="stat-box"><span class="stat-num">${s.confirmedKids}</span><span class="stat-lbl">Kids</span></div>
+        <div class="stat-box"><span class="stat-num">${s.declinedResponses}</span><span class="stat-lbl">Declined</span></div>
+      `;
+
+      const tbody = $('rsvp-tbody');
+      if (!data.rsvps.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--plum-muted);">No RSVPs yet.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = data.rsvps.map((r) => `
+        <tr>
+          <td><strong>${esc(r.guestName)}</strong></td>
+          <td><span class="badge ${r.attending ? 'badge-yes' : 'badge-no'}">${r.attending ? 'Attending' : 'Declined'}</span></td>
+          <td>${r.attending ? `${r.adults + r.kids} (${r.adults}A / ${r.kids}K)` : '—'}</td>
+          <td>${esc(r.contact || '—')}</td>
+          <td>${esc(r.dietary || '—')}</td>
+          <td>${esc(r.wish || '—')}</td>
+          <td><button class="del-btn" data-id="${esc(r.id)}">Remove</button></td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.del-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Remove this RSVP entry?')) return;
+          await fetch(`/api/host/rsvps/${encodeURIComponent(btn.dataset.id)}`, {
+            method: 'DELETE',
+            headers: { 'x-host-pin': currentPin },
+          });
+          await loadDashboard(currentPin);
+        });
+      });
+    }
+
+    $('pin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('pin-error').hidden = true;
+      try {
+        await loadDashboard($('pin-input').value.trim());
+      } catch (err) {
+        $('pin-error').textContent = err.message;
+        $('pin-error').hidden = false;
+      }
+    });
+
+    if (currentPin) {
+      loadDashboard(currentPin).catch(() => sessionStorage.removeItem('hostPin'));
+    }
+  </script>
+</body>
+</html>

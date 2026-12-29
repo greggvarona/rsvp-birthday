@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Princess Amelia's 2nd Birthday Invitation</title>
+  <meta name="description" content="You are royally invited to a soft-pink princess & fairy 2nd birthday celebration!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Subtle fairy dust canvas -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Interactive Envelope Reveal -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Birthday Invitation Envelope">
+    <div class="envelope-stage">
+      <div class="envelope-card" id="envelope-card">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <p class="envelope-kicker">A Royal Fairy Invitation</p>
+          <h1 class="envelope-name" id="env-child-name">Princess Amelia</h1>
+          <p class="envelope-sub">is turning Two!</p>
+          <button id="open-invite-btn" class="wax-seal-btn" type="button" aria-label="Open Invitation">
+            <span class="wax-seal-ring">
+              <svg class="seal-crown" viewBox="0 0 64 44" fill="none" aria-hidden="true">
+                <path d="M8 34L4 12L19 22L32 6L45 22L60 12L56 34H8Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M10 39H54" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="32" cy="5" r="2.5" fill="currentColor"/>
+                <circle cx="4" cy="10" r="2" fill="currentColor"/>
+                <circle cx="60" cy="10" r="2" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="wax-seal-label">Tap to Open</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Invitation -->
+  <main id="invitation-main" class="invitation-main" aria-hidden="true">
+    <!-- Hero Card -->
+    <section class="hero-section">
+      <div class="hero-card">
+        <div class="hero-ornament-top" aria-hidden="true">
+          <!-- Princess Tiara SVG -->
+          <svg class="tiara-svg" viewBox="0 0 220 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldGrad" x1="20" y1="10" x2="200" y2="85" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E7C98A" />
+                <stop offset="50%" stop-color="#C99A4E" />
+                <stop offset="100%" stop-color="#F0D89E" />
+              </linearGradient>
+              <linearGradient id="gemGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFD4E5" />
+                <stop offset="100%" stop-color="#E57BA4" />
+              </linearGradient>
+            </defs>
+            <path d="M26 76C54 64 166 64 194 76" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M34 72C42 48 64 46 74 58C82 32 100 18 110 14C120 18 138 32 146 58C156 46 178 48 186 72" stroke="url(#goldGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M60 66C68 50 86 48 94 60" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M160 66C152 50 134 48 126 60" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M110 24L117 38L110 52L103 38L110 24Z" fill="url(#gemGrad)" stroke="url(#goldGrad)" stroke-width="1.6"/>
+            <circle cx="110" cy="11" r="4" fill="url(#goldGrad)"/>
+            <circle cx="72" cy="40" r="3" fill="url(#gemGrad)" stroke="url(#goldGrad)" stroke-width="1.2"/>
+            <circle cx="148" cy="40" r="3" fill="url(#gemGrad)" stroke="url(#goldGrad)" stroke-width="1.2"/>
+            <circle cx="42" cy="52" r="2.5" fill="url(#goldGrad)"/>
+            <circle cx="178" cy="52" r="2.5" fill="url(#goldGrad)"/>
+            <!-- Twinkling stars around tiara -->
+            <path d="M18 28L20 22L22 28L28 30L22 32L20 38L18 32L12 30L18 28Z" fill="#E8B86D" opacity="0.85"/>
+            <path d="M198 22L199.5 17.5L201 22L205.5 23.5L201 25L199.5 29.5L198 25L193.5 23.5L198 22Z" fill="#E8B86D" opacity="0.85"/>
+          </svg>
+        </div>
+
+        <p class="hero-eyebrow">You Are Royally Invited To Celebrate</p>
+
+        <div class="hero-title-wrap">
+          <h1 class="hero-title">
+            <span class="title-prefix" id="hero-prefix">Princess</span>
+            <span class="title-name" id="hero-name">Amelia</span>
+          </h1>
+          <!-- Delicate Fairy SVG -->
+          <svg class="fairy-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="wingGrad" x1="10" y1="15" x2="70" y2="75" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFE6F0" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#F6B2CE" stop-opacity="0.65"/>
+              </linearGradient>
+            </defs>
+            <!-- Wings -->
+            <path d="M52 50C35 28 14 22 14 38C14 50 32 56 50 56Z" fill="url(#wingGrad)" stroke="#E39BB9" stroke-width="1.4"/>
+            <path d="M50 58C34 58 22 68 28 78C34 86 48 76 53 62Z" fill="url(#wingGrad)" stroke="#E39BB9" stroke-width="1.4"/>
+            <path d="M56 48C66 26 84 18 88 30C90 40 76 50 58 53Z" fill="url(#wingGrad)" stroke="#E39BB9" stroke-width="1.4"/>
+            <!-- Fairy silhouette -->
+            <circle cx="56" cy="36" r="6.5" fill="#D97A9E"/>
+            <path d="M55 43C51 50 47 62 43 75C50 77 58 77 65 73C62 61 60 51 58 43Z" fill="#E38BAE"/>
+            <!-- Arm & Wand -->
+            <path d="M60 48L79 40" stroke="#D97A9E" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M78 40L95 27" stroke="#D4AF6A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M95 19L97 25L103 27L97 29L95 35L93 29L87 27L93 25L95 19Z" fill="#E5BA69"/>
+            <!-- Tiny sparkles -->
+            <circle cx="86" cy="18" r="1.8" fill="#E5BA69"/>
+            <circle cx="101" cy="38" r="1.5" fill="#F29BC0"/>
+            <circle cx="24" cy="20" r="1.6" fill="#E5BA69"/>
+          </svg>
+        </div>
+
+        <p class="hero-script" id="hero-headline">is turning Two!</p>
+        <p class="hero-tagline" id="hero-tagline">
+          Step into an enchanted soft-pink garden of princesses, fairies, and sweet wishes.
+        </p>
+
+        <div class="hero-date-pill">
+          <span id="hero-date">Sunday, February 14, 2027</span>
+          <span class="dot-sep" aria-hidden="true">•</span>
+          <span id="hero-time">2:00 PM – 5:00 PM</span>
+        </div>
+
+        <!-- Countdown -->
+        <div class="countdown" id="countdown" aria-label="Countdown to the party">
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-days">--</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-hours">--</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-mins">--</span>
+            <span class="countdown-label">Mins</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-secs">--</span>
+            <span class="countdown-label">Secs</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#rsvp-section" class="btn btn-primary">RSVP Now</a>
+          <a href="/api/calendar.ics" class="btn btn-secondary" download>Save the Date</a>
+        </div>
+
+        <!-- Fairytale Castle Silhouette -->
+        <div class="castle-divider" aria-hidden="true">
+          <svg viewBox="0 0 600 110" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <linearGradient id="castleGrad" x1="300" y1="8" x2="300" y2="110" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F6C8DA" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#FDEAF2" stop-opacity="0.95"/>
+              </linearGradient>
+            </defs>
+            <!-- Soft hills -->
+            <path d="M0 110C90 86 190 92 300 98C410 92 510 86 600 110H0Z" fill="#FCE2EC"/>
+            <!-- Castle silhouette -->
+            <path d="M185 110V68H205V48L216 26L227 48V64H255V44L268 22L281 44V54H289V34L300 10L311 34V54H319V44L332 22L345 44V64H373V48L384 26L395 48V68H415V110H185Z" fill="url(#castleGrad)" stroke="#EAB2C8" stroke-width="1.4"/>
+            <!-- Castle arch door -->
+            <path d="M286 110V86C286 78 292 72 300 72C308 72 314 78 314 86V110H286Z" fill="#FFF7FA" stroke="#E4A7C0" stroke-width="1.4"/>
+            <!-- Little tower flags -->
+            <path d="M300 10V3L309 6.5L300 10Z" fill="#DFB86F"/>
+            <path d="M268 22V16L275 19L268 22Z" fill="#DFB86F"/>
+            <path d="M332 22V16L339 19L332 22Z" fill="#DFB86F"/>
+            <path d="M216 26V21L222 23.5L216 26Z" fill="#E893B5"/>
+            <path d="M384 26V21L390 23.5L384 26Z" fill="#E893B5"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Party Details -->
+    <section class="section" id="details-section">
+      <div class="section-header">
+        <span class="section-kicker">The Royal Details</span>
+        <h2 class="section-title">When, Where & What to Wear</h2>
+      </div>
+
+      <div class="details-grid">
+        <article class="detail-card">
+          <div class="detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <rect x="5" y="8" width="26" height="22" rx="5" stroke="currentColor" stroke-width="2"/>
+              <path d="M5 14H31" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 5V10M24 5V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 19L19.4 21.8L22.5 22.2L20.2 24.4L20.8 27.5L18 26L15.2 27.5L15.8 24.4L13.5 22.2L16.6 21.8L18 19Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>Date & Time</h3>
+          <p class="detail-primary" id="detail-date">Sunday, February 14, 2027</p>
+          <p class="detail-secondary" id="detail-time">2:00 PM – 5:00 PM</p>
+        </article>
+
+        <article class="detail-card">
+          <div class="detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M18 31C18 31 28 22.6 28 14.5C28 9 23.5 4.5 18 4.5C12.5 4.5 8 9 8 14.5C8 22.6 18 31 18 31Z" stroke="currentColor" stroke-width="2"/>
+              <circle cx="18" cy="14.5" r="3.8" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Enchanted Venue</h3>
+          <p class="detail-primary" id="detail-venue">The Rose Garden Pavilion</p>
+          <p class="detail-secondary" id="detail-address">123 Blossom Lane, Makati City</p>
+          <a id="detail-maps-link" class="text-link" href="#" target="_blank" rel="noopener noreferrer">Open in Maps &rarr;</a>
+        </article>
+
+        <article class="detail-card">
+          <div class="detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M9 27L22 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M24 6L25.6 10.4L30 12L25.6 13.6L24 18L22.4 13.6L18 12L22.4 10.4L24 6Z" fill="currentColor"/>
+              <circle cx="15" cy="9" r="1.5" fill="currentColor"/>
+              <circle cx="28" cy="21" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>Dress Code</h3>
+          <p class="detail-primary">Fairytale Pastel & Soft Pink</p>
+          <p class="detail-secondary" id="detail-dress">Soft pink, pastel garden attire, or little fairy wings & tiaras</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Schedule -->
+    <section class="section" id="schedule-section">
+      <div class="section-header">
+        <span class="section-kicker">A Magical Afternoon</span>
+        <h2 class="section-title">Enchanted Schedule</h2>
+      </div>
+      <ol class="timeline" id="schedule-list"></ol>
+    </section>
+
+    <!-- Gifts & Host Note -->
+    <section class="section">
+      <div class="note-card">
+        <span class="section-kicker">A Sweet Note</span>
+        <h2 class="note-title">Gifts & Little Details</h2>
+        <p class="note-text" id="gift-note"></p>
+        <p class="note-contact">
+          Questions? Reach out to <strong id="host-names">Mom & Dad</strong> at <span id="host-contact">+63 917 000 0000</span>.
+        </p>
+      </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section class="section" id="rsvp-section">
+      <div class="rsvp-card">
+        <div class="section-header">
+          <span class="section-kicker">Kindly Reply By <span id="rsvp-deadline">February 1, 2027</span></span>
+          <h2 class="section-title">RSVP to the Royal Garden</h2>
+          <div class="capacity-pill" id="capacity-pill" aria-live="polite">
+            <span class="capacity-dot"></span>
+            <span id="capacity-text">Loading royal guest list...</span>
+          </div>
+        </div>
+
+        <form id="rsvp-form" class="rsvp-form" novalidate>
+          <div class="form-group">
+            <label for="guest-name">Your Name / Family Name <span class="req">*</span></label>
+            <input id="guest-name" name="guestName" type="text" required maxlength="100" placeholder="e.g. Tita Maria & Family" autocomplete="name" />
+          </div>
+
+          <fieldset class="form-group attendance-group">
+            <legend>Will you join the celebration? <span class="req">*</span></legend>
+            <div class="attendance-options">
+              <label class="attendance-option">
+                <input type="radio" name="attending" value="true" checked />
+                <span class="attendance-box">
+                  <span class="attendance-title">Joyfully Accepts</span>
+                  <span class="attendance-sub">We'll be there with fairy dust!</span>
+                </span>
+              </label>
+              <label class="attendance-option">
+                <input type="radio" name="attending" value="false" />
+                <span class="attendance-box">
+                  <span class="attendance-title">Regretfully Declines</span>
+                  <span class="attendance-sub">Sending sweet wishes from afar</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="guest-counts-wrap" class="counts-grid">
+            <div class="stepper-field">
+              <label for="adults-count">Adults</label>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" data-target="adults-count" data-delta="-1" aria-label="Decrease adults">&minus;</button>
+                <input id="adults-count" name="adults" type="number" min="0" max="10" value="2" readonly />
+                <button type="button" class="stepper-btn" data-target="adults-count" data-delta="1" aria-label="Increase adults">+</button>
+              </div>
+            </div>
+            <div class="stepper-field">
+              <label for="kids-count">Little Guests (Kids)</label>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" data-target="kids-count" data-delta="-1" aria-label="Decrease kids">&minus;</button>
+                <input id="kids-count" name="kids" type="number" min="0" max="10" value="1" readonly />
+                <button type="button" class="stepper-btn" data-target="kids-count" data-delta="1" aria-label="Increase kids">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guest-contact">Phone or Email <span class="opt">(optional)</span></label>
+              <input id="guest-contact" name="contact" type="text" maxlength="120" placeholder="For party updates or directions" />
+            </div>
+            <div class="form-group">
+              <label for="guest-dietary">Allergies / Dietary Notes <span class="opt">(optional)</span></label>
+              <input id="guest-dietary" name="dietary" type="text" maxlength="200" placeholder="e.g. Nut allergy, vegetarian" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-wish">Leave a Fairy Wish for <span id="wish-child-name">Amelia</span> <span class="opt">(optional)</span></label>
+            <textarea id="guest-wish" name="wish" rows="3" maxlength="400" placeholder="Write a sweet 2nd birthday wish for the Fairy Wishes Wall..."></textarea>
+          </div>
+
+          <p id="rsvp-error" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" id="rsvp-submit-btn" class="btn btn-primary btn-full">
+            Send Royal RSVP
+          </button>
+        </form>
+
+        <!-- Confirmation State -->
+        <div id="rsvp-success" class="rsvp-success" hidden>
+          <div class="success-badge" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="#FCE2EC" stroke="#D4AF6A" stroke-width="2"/>
+              <path d="M15 24.5L21 30.5L33 18.5" stroke="#B65B82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 id="success-title">Thank You for Your RSVP!</h3>
+          <p id="success-message"></p>
+          <div class="hero-actions">
+            <a href="/api/calendar.ics" class="btn btn-secondary" download>Add to Calendar</a>
+            <button type="button" id="rsvp-another-btn" class="btn btn-ghost">Submit Another RSVP</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fairy Wishes Wall -->
+    <section class="section" id="wishes-section">
+      <div class="section-header">
+        <span class="section-kicker">Sprinkled With Love</span>
+        <h2 class="section-title">Fairy Wishes Wall</h2>
+      </div>
+      <div class="wishes-grid" id="wishes-grid"></div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Made with fairy dust &amp; love for <span id="footer-child-name">Princess Amelia</span>'s 2nd Birthday</p>
+      <a href="/host" class="host-link">Host RSVP Dashboard</a>
+    </footer>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
